@@ -1,0 +1,338 @@
+.timeline-tracker-view {
+    padding: 10px;
+}
+
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-header {
+    margin-bottom: 15px;
+}
+
+.timeline-filter {
+    margin-bottom: 15px;
+}
+
+.timeline-filter input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background-color: var(--background-primary);
+    color: var(--text-normal);
+}
+
+.timeline-filter input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+    box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+}
+
+/* 三级标题过滤器样式 */
+.timeline-subheader-filter {
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    background-color: var(--background-primary-alt);
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.timeline-subheader-filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.timeline-subheader-filter-title {
+    font-weight: bold;
+    color: var(--text-normal);
+}
+
+.timeline-subheader-filter-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.timeline-subheader-toggle-all {
+    padding: 4px 8px;
+    font-size: 0.8em;
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.timeline-subheader-toggle-all:hover {
+    background-color: var(--interactive-accent-hover);
+}
+
+.timeline-subheader-filter-item {
+    margin: 4px 0;
+    display: flex;
+    align-items: center;
+}
+
+.timeline-subheader-filter-item input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* 垂直时间线容器 */
+.timeline-items {
+    position: relative;
+    padding: 20px 0;
+}
+
+/* 时间线轴 */
+.timeline-items::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--interactive-accent);
+    left: 30px;
+    margin-left: -2px;
+    border-radius: 2px;
+}
+
+/* 单个时间线事件项 */
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+    padding-left: 70px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 时间线节点 */
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--interactive-accent);
+    border: 3px solid var(--background-primary);
+    left: 30px;
+    margin-left: -8px;
+    top: 5px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+/* 事件卡片 */
+.timeline-event-card {
+    background: var(--background-primary-alt);
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--background-modifier-border);
+    transition: all 0.2s ease;
+}
+
+.timeline-event-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* 日期显示 */
+.timeline-date {
+    font-weight: bold;
+    color: var(--text-accent);
+    font-size: 0.9em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.timeline-date::before {
+    content: '📅';
+    margin-right: 8px;
+}
+
+/* 事件内容容器 */
+.timeline-content-container {
+    color: var(--text-normal);
+    line-height: 1.5;
+}
+
+/* 事件内容 */
+.timeline-content {
+    color: var(--text-normal);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* 多行内容的第一行 */
+.timeline-content:first-child {
+    margin-top: 0;
+}
+
+/* 多行内容的后续行 */
+.timeline-content:not(:first-child) {
+    margin-top: 8px;
+    padding-left: 12px;
+    position: relative;
+}
+
+/* 多行内容的后续行前添加小圆点 */
+.timeline-content:not(:first-child)::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+}
+
+/* Markdown 渲染内容的样式 */
+.timeline-content-container p {
+    margin: 0.5em 0;
+}
+
+.timeline-content-container ul,
+.timeline-content-container ol {
+    margin: 0.5em 0;
+    padding-left: 1.5em;
+}
+
+.timeline-content-container li {
+    margin: 0.2em 0;
+}
+
+.timeline-content-container h1,
+.timeline-content-container h2,
+.timeline-content-container h3,
+.timeline-content-container h4,
+.timeline-content-container h5,
+.timeline-content-container h6 {
+    margin: 0.8em 0 0.4em 0;
+    color: var(--text-normal);
+}
+
+.timeline-content-container h3 {
+    font-size: 1.1em;
+}
+
+.timeline-content-container h4 {
+    font-size: 1em;
+}
+
+.timeline-content-container code {
+    background-color: var(--background-primary-alt);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+.timeline-content-container pre {
+    background-color: var(--background-primary-alt);
+    padding: 0.5em;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.timeline-content-container blockquote {
+    margin: 0.5em 0;
+    padding-left: 1em;
+    border-left: 3px solid var(--background-modifier-border);
+    color: var(--text-muted);
+}
+
+/* 子标题样式 */
+.timeline-subheader {
+    font-weight: bold;
+    color: var(--text-normal);
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-size: 0.95em;
+    border-bottom: 1px solid var(--background-modifier-border);
+    padding-bottom: 4px;
+}
+
+/* 列表项样式 */
+.timeline-list-item {
+    margin-top: 4px;
+    padding-left: 16px;
+    position: relative;
+}
+
+.timeline-list-item::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+}
+
+/* 待办事项样式 */
+.timeline-todo-item {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+    position: relative;
+}
+
+.timeline-todo-item input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: not-allowed;
+}
+
+/* 统计区域 */
+.timeline-stats {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--background-modifier-border);
+    text-align: center;
+}
+
+.timeline-stats h3 {
+    margin-bottom: 10px;
+    color: var(--text-normal);
+}
+
+.timeline-stats p {
+    color: var(--text-muted);
+    font-size: 0.9em;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .timeline-items::before {
+        left: 20px;
+    }
+
+    .timeline-item {
+        padding-left: 50px;
+    }
+
+    .timeline-item::before {
+        left: 20px;
+    }
+}
+
+/* 空状态 */
+.timeline-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+}
+
+.timeline-empty-icon {
+    font-size: 3em;
+    margin-bottom: 15px;
+}
+
+.timeline-empty-text {
+    font-size: 1.1em;
+}
+
+/* 加载状态 */
+.timeline-loading {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+}

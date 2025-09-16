@@ -1,0 +1,12 @@
+{
+  "id": "timeline-tracker",
+  "name": "Timeline Tracker",
+  "version": "1.0.0",
+  "main": "main.js",
+  "styles": "styles.css",
+  "minAppVersion": "0.12.0",
+  "description": "A plugin for tracking and visualizing timeline events",
+  "author": "Your Name",
+  "authorUrl": "https://your-website.com",
+  "isDesktopOnly": false
+}
